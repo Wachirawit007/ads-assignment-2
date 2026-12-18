@@ -4,21 +4,19 @@ from typing import Any
 
 
 def fast_power_mod(base: int, exp: int, mod: int) -> int:
-if mod == 1:
-    return 0
+    if mod == 1:
+        return 0
 
-if exp == 0:
-    return 1 % mod
+    if exp == 0:
+        return 1 % mod
 
-half = fast_power_mod(base, exp // 2, mod)
+    half = fast_power_mod(base, exp // 2, mod)
+    result = (half * half) % mod
 
-result = (half * half) % mod
+    if exp % 2 == 1:
+        result = (result * base) % mod
 
-if exp % 2 == 1:
-    result = (result * base) % mod
-
-return result
-
+    return result
 
 
 def total_file_size(node: dict[str, Any], ext: str | None = None) -> int:
